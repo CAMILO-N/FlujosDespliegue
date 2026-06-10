@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-CachingApplication<caching>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.caching.CachingApplication",
+            "projectName": "caching",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

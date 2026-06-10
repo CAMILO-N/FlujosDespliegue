@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Libros - Proxy Pattern</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            color: #840000;
+            margin-top: 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #840000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #600000;
+        }
+        #info {
+            margin-top: 20px;
+            text-align: left;
+            display: none;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .time {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Buscador de Libros</h2>
+    <input type="text" id="isbn" placeholder="Ingresa ISBN (ej: isbn-1234)">
+    <button onclick="buscar()">Consultar</button>
+
+    <div id="info">
+        <p><strong>Título:</strong> <span id="res-title"></span></p>
+        <p><strong>ISBN:</strong> <span id="res-isbn"></span></p>
+        <span class="time" id="res-time"></span>
+    </div>
+</div>
+
+<script>
+    async function buscar() {
+        const isbn = document.getElementById('isbn').value;
+        const infoDiv = document.getElementById('info');
+        const startTime = performance.now();
+
+        try {
+            const response = await fetch('http://localhost:8080/books/' + isbn);
+            const data = await response.json();
+            
+            const endTime = performance.now();
+            const duration = ((endTime - startTime) / 1000).toFixed(2);
+
+            document.getElementById('res-title').innerText = data.title;
+            document.getElementById('res-isbn').innerText = data.isbn;
+            document.getElementById('res-time').innerText = 'Tiempo de respuesta: ' + duration + ' segundos';
+            
+            infoDiv.style.display = 'block';
+        } catch (error) {
+            alert('Error al conectar con el backend. Asegúrate de que Spring Boot esté corriendo.');
+        }
+    }
+</script>
+
+</body>
+</html>

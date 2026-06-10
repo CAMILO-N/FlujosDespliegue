@@ -1,0 +1,53 @@
+name: CI Spring Boot - Caching
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código fuente
+        uses: actions/checkout@v4
+
+      
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven      
+
+      - name: Verificar entorno
+        run: |
+          java -version
+          mvn -version
+
+      - name: Compilar proyecto
+        working-directory: caching
+        run: mvn clean compile -B
+
+      - name: Ejecutar tests
+        working-directory: caching
+        run: mvn verify -B
+
+      - name: Publicar reporte de tests
+        uses: actions/upload-artifact@v4
+        if: always()         
+        with:
+          name: surefire-reports
+          path: caching/target/surefire-reports/
+          retention-days: 7
+
+      - name: Publicar JAR
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: caching-jar
+          path: caching/target/*.jar
+          retention-days: 7
